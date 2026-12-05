@@ -91,7 +91,23 @@ def logout_view(request):
     return redirect("login")
 
 
-# Página inicial com o menu de navegação (definido em base.html).
+# Página inicial: resumo (números e últimos pedidos) da empresa logada.
+@login_required
+@permission_required("sistema.view_empresa", raise_exception=True)
+def index(request):
+    empresa = request.user.empresa
+    pedidos = pedidos_da_empresa(empresa)
+    contexto = {
+        "total_categorias": categorias_da_empresa(empresa).count(),
+        "total_produtos": produtos_da_empresa(empresa).count(),
+        "total_clientes": clientes_da_empresa(empresa).count(),
+        "total_pedidos": pedidos.count(),
+        "total_pendentes": pedidos.filter(status="pendente").count(),
+        "total_itens": itens_da_empresa(empresa).count(),
+        "ultimos_pedidos": pedidos.prefetch_related("itens__produto").order_by("-criado_em")[:5],
+    }
+    return render(request, "index.html", contexto)
+
 
 # =============================================================================
 # EMPRESA
