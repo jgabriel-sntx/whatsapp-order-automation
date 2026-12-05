@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import api, views
 
 urlpatterns = [
     path("", views.index, name="index"),
@@ -8,6 +8,10 @@ urlpatterns = [
     # Autenticação (FBV com django.contrib.auth).
     path("entrar/", views.login_view, name="login"),
     path("sair/", views.logout_view, name="logout"),
+
+    # API JSON do bot de WhatsApp (autenticada por token, veja sistema/api.py).
+    path("api/bot/catalogo/", api.api_catalogo, name="api_catalogo"),
+    path("api/bot/cliente/", api.api_cliente, name="api_cliente"),
 
     # Empresa: CRUD completo.
     path("empresas/", views.empresa_list, name="empresa_list"),
