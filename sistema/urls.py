@@ -12,6 +12,8 @@ urlpatterns = [
     # API JSON do bot de WhatsApp (autenticada por token, veja sistema/api.py).
     path("api/bot/catalogo/", api.api_catalogo, name="api_catalogo"),
     path("api/bot/cliente/", api.api_cliente, name="api_cliente"),
+    path("api/bot/pedidos/", api.api_pedidos, name="api_pedidos"),
+    path("api/bot/pedidos/<int:pk>/cancelar/", api.api_pedido_cancelar, name="api_pedido_cancelar"),
 
     # Empresa: CRUD completo.
     path("empresas/", views.empresa_list, name="empresa_list"),
