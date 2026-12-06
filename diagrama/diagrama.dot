@@ -1,0 +1,95 @@
+// Diagrama de classes do whatsapp-order-automation (versão 7).
+// Para gerar de novo:  dot -Tpng -Gdpi=150 diagrama/diagrama.dot -o diagrama/whatsapp-order-automation-uml-v7.png
+digraph classes {
+    graph [rankdir=TB, labelloc=t, fontsize=18, fontname="Helvetica",
+           label="Diagrama de Classes (UML) - whatsapp-order-automation", nodesep=0.7, ranksep=0.9, pad=0.4];
+    node  [shape=plain, fontname="Helvetica", fontsize=11];
+    edge  [fontname="Helvetica", fontsize=10, arrowhead=none];
+
+    User [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#eef3ff">
+            <tr><td bgcolor="#c9d8ff"><b>User</b> (django.contrib.auth)</td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- username : CharField<br align="left"/>- password : CharField<br align="left"/>- email : EmailField<br align="left"/>- is_active : BooleanField<br align="left"/>- is_staff : BooleanField<br align="left"/>- is_superuser : BooleanField<br align="left"/>- last_login : DateTimeField<br align="left"/>- date_joined : DateTimeField<br align="left"/></td></tr>
+            <tr><td align="left">+ check_password()<br align="left"/>+ set_password()<br align="left"/>+ has_perm()<br align="left"/></td></tr>
+        </table>>];
+
+    Group [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#eef3ff">
+            <tr><td bgcolor="#c9d8ff"><b>Group</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- name : CharField<br align="left"/></td></tr>
+        </table>>];
+
+    Permission [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#eef3ff">
+            <tr><td bgcolor="#c9d8ff"><b>Permission</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- name : CharField<br align="left"/>- codename : CharField<br align="left"/></td></tr>
+        </table>>];
+
+    Empresa [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>Empresa</b> (herda de User)</td></tr>
+            <tr><td align="left">- user_ptr : OneToOneField<br align="left"/>- nome : CharField<br align="left"/>- telefone : CharField<br align="left"/>- endereco : CharField<br align="left"/>- instrucoes_atendimento : TextField<br align="left"/>- token_bot : CharField (unique, null)<br align="left"/></td></tr>
+            <tr><td align="left">+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    Categoria [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>Categoria</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- empresa : ForeignKey<br align="left"/>- nome : CharField<br align="left"/>- descricao : TextField<br align="left"/>- ativo : BooleanField<br align="left"/></td></tr>
+            <tr><td align="left">+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    Produto [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>Produto</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- categoria : ForeignKey (PROTECT)<br align="left"/>- nome : CharField<br align="left"/>- descricao : TextField<br align="left"/>- preco : DecimalField<br align="left"/>- imagem : ImageField<br align="left"/>- ativo : BooleanField<br align="left"/></td></tr>
+            <tr><td align="left">+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    Cliente [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>Cliente</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- empresa : ManyToManyField (through Cadastro)<br align="left"/>- nome : CharField<br align="left"/>- telefone : CharField<br align="left"/>- endereco : CharField<br align="left"/>- observacoes : TextField<br align="left"/></td></tr>
+            <tr><td align="left">+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    Cadastro [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fff8e6">
+            <tr><td bgcolor="#ffe9a8"><b>Cadastro</b> (tabela de ligação)</td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- empresa : ForeignKey<br align="left"/>- cliente : ForeignKey<br align="left"/>- dataCadastro : DateTimeField<br align="left"/></td></tr>
+            <tr><td align="left">único (empresa, cliente)<br align="left"/>+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    Pedido [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>Pedido</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- cliente : ForeignKey (PROTECT)<br align="left"/>- status : CharField<br align="left"/>- criado_em : DateTimeField<br align="left"/></td></tr>
+            <tr><td align="left">+ calcular_total()<br align="left"/>+ confirmar()<br align="left"/>+ finalizar()<br align="left"/>+ cancelar()<br align="left"/>+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    ItemPedido [label=<
+        <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f1fff1">
+            <tr><td bgcolor="#c8efc8"><b>ItemPedido</b></td></tr>
+            <tr><td align="left">- id : AutoField<br align="left"/>- pedido : ForeignKey<br align="left"/>- produto : ForeignKey (PROTECT)<br align="left"/>- quantidade : PositiveIntegerField<br align="left"/></td></tr>
+            <tr><td align="left">+ calcular_subtotal()<br align="left"/>+ __str__()<br align="left"/></td></tr>
+        </table>>];
+
+    // Herança: Empresa herda de User.
+    Empresa -> User [arrowhead=empty, label="herda"];
+
+    // django.contrib.auth.
+    User -> Group [taillabel="N", headlabel="N", label="groups"];
+    User -> Permission [taillabel="N", headlabel="N", label="user_permissions"];
+    Group -> Permission [taillabel="N", headlabel="N", label="permissions"];
+
+    // Relacionamentos do sistema.
+    Empresa -> Categoria [taillabel="1", headlabel="N", label="possui"];
+    Categoria -> Produto [taillabel="1", headlabel="N", label="possui"];
+    Empresa -> Cadastro [taillabel="1", headlabel="N"];
+    Cliente -> Cadastro [taillabel="1", headlabel="N"];
+    Cliente -> Pedido [taillabel="1", headlabel="N", label="realiza"];
+    Pedido -> ItemPedido [taillabel="1", headlabel="N", label="contém"];
+    Produto -> ItemPedido [taillabel="1", headlabel="N", label="produto"];
+
+    {rank=same; Empresa; Cadastro; Cliente}
+}
