@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Sessão do WhatsApp: quem tem esta pasta controla o número. Nunca vai para o GitHub.
+auth_info/
